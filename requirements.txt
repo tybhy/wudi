@@ -1,0 +1,14 @@
+# 无敌 AI — 主程序依赖（固定版本，确保别人 clone 后能直接跑起来）
+# 安装：pip install -r requirements.txt
+# 注意：translator/ 是独立翻译子模块，有自己更重的依赖，见 translator/requirements.txt
+
+flet==0.85.3
+requests>=2.28
+pillow>=9.0
+python-docx>=0.8.11
+openpyxl>=3.0
+reportlab>=3.6
+# 语义检索（知识库混合检索用）：本地 ONNX 向量模型 + 分词器 + 数值运算
+onnxruntime>=1.16
+tokenizers>=0.19
+numpy>=1.24

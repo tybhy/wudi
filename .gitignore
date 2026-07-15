@@ -1,0 +1,30 @@
+# ===== 字节码 / 缓存 =====
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ===== 打包产物 =====
+build/
+dist/
+*.spec
+
+# ===== 用户数据与数据库（运行时生成，不入库）=====
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# ===== 大文件 / 压缩包 =====
+*.zip
+flet-windows.zip
+
+# ===== 虚拟环境 =====
+.venv/
+venv/
+env/
+
+# ===== 编辑器 / 系统文件 =====
+.vscode/
+.idea/
+.DS_Store

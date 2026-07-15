@@ -1,0 +1,20 @@
+# 翻译插件「译」依赖清单
+# 安装：pip install -r translator/requirements.txt
+# 或直接运行 python translator/run_ball.py —— 缺失依赖会自动安装，无需手动装
+#
+# 说明：本模块可独立运行（不依赖「无敌 AI」主程序的 Flet 环境）；
+#       若已身处无敌项目内，pillow/requests/keyboard 通常已随主程序装好，会自动跳过。
+
+# ===== 核心（常驻 + 系统托盘 + 截图 + 热键 + 翻译 API，任何模式必装）=====
+pystray>=0.19.0      # 系统托盘图标：收进任务栏右下角折叠箭头，左键唤回（本轮新增）
+Pillow>=9.0          # 托盘图标绘制（pystray 依赖）
+mss>=7.0.0           # 全屏截图（多屏/高 DPI 比 PIL.ImageGrab 稳）
+keyboard>=0.13.5     # 全局热键（Ctrl+Shift+T 触发 / Ctrl+Shift+Q 退出）
+requests>=2.28       # 调用翻译 API（DeepSeek 文本 / 硅基流动视觉）
+
+# ===== ocr 模式（默认：本地 easyocr 识别 + DeepSeek 文本翻译，立刻可用）=====
+easyocr>=1.7.0       # 本地 OCR 识别（红框精确，体积较大，首次会下载识别模型）
+numpy>=1.23.0        # easyocr 数值计算依赖
+
+# ===== vision 模式（硅基流动视觉模型，需配 API Key，无额外 pip 依赖）=====
+# 仅联网调用，无需本地库
